@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calibration-to-Deployment Mismatch in HIV Prevention Trials | Nyx Institute for Computational Medicine</title>
-<meta name="description" content="Survival-biased Kassanjee/Gao incidence estimation in PURPOSE 1, PURPOSE 2, and other RITA-based PrEP efficacy trials. Demidont AC, 2026.">
+<meta name="description" content="Research manuscript on how structural censoring and testing history can affect counterfactual HIV incidence estimates in prevention trials.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--cyan:#00D4FF;--bg:#0a0a0f;--card:#111318;--border:#1e2330;--text:#f8fafc;--silver:#cbd5e1;--muted:#94a3b8;--green:#22c55e;--yellow:#eab308;--red:#ef4444;--purple:#a78bfa}
@@ -49,6 +49,7 @@
 .tab{padding:.5rem 1.2rem;border-radius:8px 8px 0 0;background:transparent;border:1px solid transparent;color:var(--muted);cursor:pointer;font-size:.85rem;font-weight:500;transition:all .2s;font-family:'Inter',sans-serif}
 .tab:hover{color:var(--silver)}.tab.active{background:var(--card);border-color:var(--border);border-bottom-color:var(--card);color:var(--cyan)}
 .tab-content{display:none}.tab-content.active{display:block}
+#resource-tabs, .tab-content, .tab-content [id] { scroll-margin-top: 6rem; }
 
 /* INFOGRAPHIC / FIGURES */
 .infographic-wrap{border-radius:12px;overflow:hidden;border:1px solid var(--border);margin:1rem 0}
@@ -80,11 +81,16 @@
 .footer{border-top:1px solid var(--border);padding:3rem 2rem;text-align:center}
 .footer .logo{font-family:'Playfair Display',serif;color:var(--cyan);font-size:1.3rem;margin-bottom:.5rem}
 .footer .tagline{color:var(--muted);font-size:.8rem;font-style:italic;margin-bottom:1rem}
-.footer .flinks{display:flex;gap:1.5rem;justify-content:center;margin-bottom:1rem}
+.footer .flinks{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center;margin-bottom:1rem}
 .footer .flinks a{color:var(--silver);text-decoration:none;font-size:.8rem}.footer .flinks a:hover{color:var(--cyan)}
 .footer .cp{color:var(--muted);font-size:.7rem}
 
 @media(max-width:768px){.hero h1{font-size:1.8rem}.nav-links{gap:.75rem}.formula{font-size:.95rem}}
+@media (max-width: 600px) {
+  .nav { flex-wrap: wrap; gap: .35rem 1rem; padding: .65rem 1rem; }
+  .hero h1, .formula { overflow-wrap: anywhere; }
+  .slide-nav { flex-wrap: wrap; gap: .5rem; justify-content: center; }
+}
 </style>
 </head>
 <body>
@@ -92,19 +98,17 @@
 <nav class="nav">
   <a href="/" class="nav-logo">N Nyx Institute</a>
   <div class="nav-links">
-    <a href="/#about">About</a><a href="/#services">Services</a><a href="/research">Research</a><a href="/#contact">Contact</a>
+    <a href="/#about">About</a><a href="/#framework">Framework</a><a href="/research/">Research</a><a href="/#contact">Contact</a>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="badge"><span class="dot"></span> Manuscript In Revision</div>
-  <h1>Calibration-to-Deployment Mismatch in <em>HIV Prevention Trials</em></h1>
-  <p class="sub">How structural censoring biases counterfactual incidence estimates in PURPOSE 1, PURPOSE 2, and other RITA-based PrEP efficacy trials.</p>
+  <div class="badge"><span class="dot"></span> Research manuscript</div>
+  <h1>Calibration-to-Deployment Mismatch in <em>HIV Prevention Trials</em>: How Structural Censoring Biases Counterfactual Incidence Estimates</h1>
+  <p class="sub">This study examines how differences between the populations used to calibrate HIV incidence estimators and those screened for prevention trials can affect counterfactual incidence estimates. It investigates how structural barriers and testing history influence who remains observable.</p>
   <div class="links">
-    <a href="/research/calibration_deployment_letter_v6.pdf" target="_blank" class="btn-p">Read the Letter (PDF)</a>
-    <a href="/research/calibration_deployment_supplement_v6.pdf" target="_blank" class="btn-o">Supplement (PDF)</a>
-    <a href="https://github.com/Nyx-Dynamics" target="_blank" class="btn-o">GitHub</a>
-    <a href="/research" class="btn-o">← All Research</a>
+    <a href="https://github.com/Nyx-Dynamics" target="_blank" rel="noopener noreferrer" class="btn-o">Nyx Dynamics on GitHub</a>
+    <a href="/research/" class="btn-o">← All Research</a>
   </div>
 </header>
 
@@ -113,11 +117,11 @@
   <div class="sn">01 — The Problem</div>
   <h2>A Closed-System Assumption Inside an Open-System Population</h2>
   <p>Cross-sectional HIV incidence estimation using recent-infection testing algorithms (RITAs) — the Kassanjee estimator, extended with delta-method variance by Gao et al. — is the analytic backbone of counterfactual-controlled PrEP efficacy trials. It supplied the background incidence (bHIV) for the pivotal PURPOSE 1 (NCT04994509) and PURPOSE 2 (NCT04925752) trials of long-acting injectable lenacapavir.</p>
-  <p>The estimator's validity rests on a single assumption: that every individual infected within the recency window <em>[0, T]</em> is observable at screening — alive, non-incarcerated, housed, and presenting for testing with uniform probability. This is a convenience of calibration, not a biological claim. In populations experiencing structural censoring — overdose mortality, incarceration, displacement, carceral disruption of healthcare, intimate partner violence — the assumption fails directionally and quantifiably. The failure mode is not random noise. It is systematic deflation of estimated background incidence, with magnitude correlated with the very structural vulnerabilities trial designs ostensibly aim to serve.</p>
+  <p>The manuscript asks how well the population used to calibrate a recency assay represents the people observable at trial screening. It models how incarceration, housing disruption or mortality can affect observability after infection, and how those changes interact with eligibility based on prior testing.</p>
   <div class="stat-row">
     <div class="stat-card"><div class="num">34</div><div class="label">High-burden US MSAs analyzed (AIDSVu 2023)</div></div>
-    <div class="stat-card"><div class="num">8.7&ndash;27.3%</div><div class="label">Kassanjee denominator inflation, empirical range</div></div>
-    <div class="stat-card"><div class="num">3.1%</div><div class="label">Max IRR attenuation, highest-severity empirical cohort</div></div>
+    <div class="stat-card"><div class="num">8.7&ndash;27.3%</div><div class="label">Modeled denominator inflation across sites</div></div>
+    <div class="stat-card"><div class="num">3.1%</div><div class="label">Maximum modeled IRR attenuation</div></div>
   </div>
 </section>
 
@@ -139,9 +143,9 @@
   <h2>The 90-Day Eligibility Criterion Is the Selection Mechanism</h2>
   <p>Phase 3 cross-sectional incidence cohorts in contemporary PrEP trials routinely exclude individuals with prior HIV testing within a specified preceding interval. PURPOSE 1 and PURPOSE 2 use identical language: <em>HIV-1 status unknown at screening and no prior HIV-1 testing within the last 3 months</em>. The conventional justification is assay-calibration integrity — recency-biomarker interpretation may be disrupted by recent immune responses or seroconversion uncertainty.</p>
   <p>The structural consequence is different. The Incidence Phase cohort is explicitly sampled on <em>testing engagement</em> — the cohort is constructed to exclude individuals whose testing interval is shorter than 90 days. This selection is not incidental. It is a deliberate feature of trial design, and it operates precisely on the behavioral axis that correlates most strongly with the competing-risk hazard γ.</p>
-  <div class="layer"><h4 style="color:#22c55e">Eligibility selection</h4><p style="color:var(--silver);font-size:.9rem;margin-bottom:.5rem">Excludes frequent testers; retains the low-γ tail of the at-risk population</p><div class="barriers">Bimodal testing-behavior partition · 90-day inclusion threshold · Selection amplification factor φ ≈ 1.5× (theoretical lower bound, Supplement §S6)</div></div>
-  <div class="layer"><h4 style="color:#3b82f6">Realized cohort composition</h4><p style="color:var(--silver);font-size:.9rem;margin-bottom:.5rem">Departs further toward low-γ tail than the design-phase protocol predicts</p><div class="barriers">Empirical PURPOSE 2 enrollment shift · Bimodal-partition lower bound conservative · True bias magnitudes in deployment populations exceed reported values</div></div>
-  <div class="layer"><h4 style="color:#ef4444">Calibration-to-deployment mismatch</h4><p style="color:var(--silver);font-size:.9rem;margin-bottom:.5rem">Validation-cohort Ω applied to a cohort experiencing γ &gt; 0</p><div class="barriers">Bias is structurally guaranteed, not merely permitted · Direction is systematic under retention schemes where higher-γ cohorts also experience lower retention — the empirically documented pattern in real-world LAI-PrEP deployment</div></div>
+  <div class="layer"><h4 style="color:#22c55e">Eligibility selection</h4><p style="color:var(--silver);font-size:.9rem;margin-bottom:.5rem">Excludes frequent testers; retains the low-γ tail of the at-risk population</p><div class="barriers">Bimodal testing-behavior partition · 90-day inclusion threshold · Selection amplification factor φ ≈ 1.5× in the modeled scenario</div></div>
+  <div class="layer"><h4 style="color:#3b82f6">Realized cohort composition</h4><p style="color:var(--silver);font-size:.9rem;margin-bottom:.5rem">Departs further toward low-γ tail than the design-phase protocol predicts</p><div class="barriers">Empirical PURPOSE 2 enrollment shift · Bimodal-partition lower bound conservative · Magnitude depends on the assumed testing and retention patterns</div></div>
+  <div class="layer"><h4 style="color:#ef4444">Calibration-to-deployment mismatch</h4><p style="color:var(--silver);font-size:.9rem;margin-bottom:.5rem">Validation-cohort Ω applied to a cohort experiencing γ &gt; 0</p><div class="barriers">The model links the direction of bias to relative observability in screening and follow-up</div></div>
 </section>
 
 <!-- 04 GEOGRAPHY -->
@@ -166,9 +170,8 @@
 <section class="section">
   <div class="sn">05 — Implications</div>
   <h2>The Estimator's Well-Posed Regime Has an Operational Envelope</h2>
-  <p>The Kassanjee/Gao cross-sectional incidence estimator produces systematically biased point estimates when applied to populations with elevated structural censoring, and the bias is structurally guaranteed — rather than merely possible — when trial-design eligibility criteria select the Incidence Phase cohort on the same testing-engagement axis that drives the competing-risk hazard. The bias is bounded within the empirical AIDSVu range and reverts directionally outside it, providing an operational-envelope characterization of the estimator's well-posed regime.</p>
-  <p>Correction does not require new data infrastructure or proprietary trial-level information. It requires explicit modeling of population-specific hazard using public surveillance data — late-diagnosis percentage, AIDSVu MSA tables, or analogous structural-hazard proxies. The framework presented here is one such correction, fully reproducible from public data, and generalizes to any RITA-based trial with analogous eligibility structure.</p>
-  <p style="color:var(--muted);font-size:.85rem;margin-top:1.5rem">Variance propagation gives ~16% added relative uncertainty on λ̂₀ from γ-estimation uncertainty (σ<sub>γ</sub>/γ = 0.3) at typical cross-sectional sample sizes — non-trivial but typically not the dominant uncertainty term, which is driven by N<sub>rec</sub> · Sensitivity scenarios in Supplement §S2 demonstrate the directional claim holds robustly across the empirical AIDSVu range, with sign-flip occurring only at retention values (r &gt; 0.93) outside the realized PURPOSE 2 trial range.</p>
+  <p>The modeled incidence ratio depends on the relative chance of observing an infection at screening and during follow-up. Comparing those probabilities helps identify settings where a calibration estimate may transfer poorly.</p>
+  <p>Late diagnosis is a site-level proxy for a process that operates on individuals. The scenarios quantify sensitivity to that proxy and the retention assumptions. Estimating the actual bias in a particular trial would require information about who was eligible, screened and observed over time.</p>
 </section>
 
 <!-- RESOURCES -->
@@ -227,16 +230,16 @@
   <div class="tab-content" id="tab-citation">
     <div class="cite-box">
       <div class="cl">Manuscript Citation</div>
-      <p class="ct" id="cite-text">Demidont AC. Calibration-to-Deployment Mismatch in HIV Prevention Trials: How Structural Censoring Biases Counterfactual Incidence Estimates. <em>Manuscript in revision</em>, April 25, 2026. ORCID: <a href="https://orcid.org/0000-0002-9216-8569" target="_blank">0000-0002-9216-8569</a>.</p>
+      <p class="ct" id="cite-text">Demidont AC. Calibration-to-Deployment Mismatch in HIV Prevention Trials: How Structural Censoring Biases Counterfactual Incidence Estimates. <em>Research manuscript</em>. 2026. ORCID: <a href="https://orcid.org/0000-0002-9216-8569" target="_blank" rel="noopener noreferrer">0000-0002-9216-8569</a>.</p>
       <button class="copy-btn" onclick="copyCite()">Copy citation</button>
     </div>
     <div class="cite-box">
       <div class="cl">BibTeX</div>
-      <p class="ct">@unpublished{Demidont2026cdm,<br>&nbsp;&nbsp;author = {Demidont, A.C.},<br>&nbsp;&nbsp;title = {Calibration-to-Deployment Mismatch in HIV Prevention Trials: How Structural Censoring Biases Counterfactual Incidence Estimates},<br>&nbsp;&nbsp;note = {Manuscript in revision},<br>&nbsp;&nbsp;year = {2026},<br>&nbsp;&nbsp;month = {April},<br>&nbsp;&nbsp;institution = {Nyx Dynamics LLC}<br>}</p>
+      <p class="ct">@unpublished{Demidont2026cdm,<br>&nbsp;&nbsp;author = {Demidont, A.C.},<br>&nbsp;&nbsp;title = {Calibration-to-Deployment Mismatch in HIV Prevention Trials: How Structural Censoring Biases Counterfactual Incidence Estimates},<br>&nbsp;&nbsp;note = {Research manuscript},<br>&nbsp;&nbsp;year = {2026}<br>}</p>
     </div>
     <div class="cite-box">
-      <div class="cl">Files</div>
-      <p class="ct" style="font-family:'Inter',sans-serif"><a href="/research/calibration_deployment_letter_v6.pdf" target="_blank">Letter (v6, PDF)</a> · <a href="/research/calibration_deployment_supplement_v6.pdf" target="_blank">Supplement (v6, PDF)</a> · <a href="/research/HIV_Trial_Structural_Bias_Correction.pptx" download>Slide deck (PPTX)</a></p>
+      <div class="cl">Presentation</div>
+      <p class="ct"><a href="/research/HIV_Trial_Structural_Bias_Correction.pptx" download>Download the project slide deck (PPTX)</a></p>
     </div>
   </div>
 </section>
@@ -245,8 +248,8 @@
   <div class="logo">N Nyx Institute for Computational Medicine</div>
   <div class="tagline">"Illuminating hidden insights within data"</div>
   <div class="flinks">
-    <a href="https://github.com/Nyx-Dynamics" target="_blank">GitHub</a>
-    <a href="https://www.linkedin.com/company/nyx-dynamics-llc/" target="_blank">LinkedIn</a>
+    <a href="https://github.com/Nyx-Dynamics" target="_blank" rel="noopener noreferrer">Nyx Dynamics on GitHub</a>
+    <a href="https://www.linkedin.com/company/nyx-dynamics-llc/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     <a href="mailto:info@nyxdynamics.org">Contact</a>
   </div>
   <div class="cp">© 2026 Nyx Institute for Computational Medicine, a research program of Nyx Dynamics, LLC.</div>
@@ -254,22 +257,59 @@
 
 <script>
 // TABS
-document.querySelectorAll('.tab').forEach(t=>{
-  t.addEventListener('click',()=>{
-    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active'));
-    t.classList.add('active');
-    document.getElementById('tab-'+t.dataset.tab).classList.add('active');
+const tabs = document.querySelectorAll('#resource-tabs .tab');
+function selectTab(button) {
+  tabs.forEach(tab => {
+    const selected = tab === button;
+    tab.classList.toggle('active', selected);
+    tab.setAttribute('aria-pressed', String(selected));
+    document.getElementById('tab-' + tab.dataset.tab).classList.toggle('active', selected);
   });
-});
+}
+function showLinkedTab() {
+  const panel = document.getElementById(location.hash.slice(1))?.closest('.tab-content');
+  if (panel) {
+    selectTab([...tabs].find(tab => 'tab-' + tab.dataset.tab === panel.id));
+    document.getElementById(location.hash.slice(1)).scrollIntoView({ block: 'start' });
+  }
+}
+tabs.forEach(tab => tab.addEventListener('click', () => selectTab(tab)));
+selectTab(tabs[0]);
+showLinkedTab();
+window.addEventListener('hashchange', showLinkedTab);
 
 // SLIDE VIEWER
-let currentSlide=1;const totalSlides=15;
-const dotsEl=document.getElementById('slide-dots');
-for(let i=1;i<=totalSlides;i++){const d=document.createElement('button');d.className='sdot'+(i===1?' active':'');d.onclick=()=>goSlide(i);dotsEl.appendChild(d);}
-function goSlide(n){currentSlide=n;document.getElementById('slide-img').src='/research/images/cdm_slide_'+String(n).padStart(2,'0')+'.jpg';document.getElementById('slide-counter').textContent=n+' / '+totalSlides;document.querySelectorAll('.sdot').forEach((d,i)=>d.classList.toggle('active',i===n-1));}
-function changeSlide(d){let n=currentSlide+d;if(n<1)n=totalSlides;if(n>totalSlides)n=1;goSlide(n);}
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')changeSlide(1);if(e.key==='ArrowLeft')changeSlide(-1);});
+let currentSlide = 1;
+const totalSlides = 15;
+const dots = document.getElementById('slide-dots');
+for (let n = 1; n <= totalSlides; n++) {
+  const button = document.createElement('button');
+  button.className = 'sdot';
+  button.setAttribute('aria-label', 'Show slide ' + n);
+  button.addEventListener('click', () => goSlide(n));
+  dots.appendChild(button);
+}
+function goSlide(n) {
+  currentSlide = n;
+  const image = document.getElementById('slide-img');
+  image.src = '/research/images/cdm_slide_' + String(n).padStart(2, '0') + '.jpg';
+  image.alt = 'Slide ' + n + ' of ' + totalSlides;
+  document.getElementById('slide-counter').textContent = n + ' / ' + totalSlides;
+  Array.from(dots.children).forEach((button, i) => {
+    const active = i + 1 === n;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+function changeSlide(offset) {
+  goSlide((currentSlide - 1 + offset + totalSlides) % totalSlides + 1);
+}
+document.addEventListener('keydown', event => {
+  if (!document.getElementById('tab-slides').classList.contains('active')) return;
+  if (event.key === 'ArrowRight') changeSlide(1);
+  if (event.key === 'ArrowLeft') changeSlide(-1);
+});
+goSlide(currentSlide);
 
 // COPY CITATION
 function copyCite(){const t=document.getElementById('cite-text').innerText;navigator.clipboard.writeText(t).then(()=>{const b=document.querySelector('.copy-btn');b.textContent='Copied!';setTimeout(()=>b.textContent='Copy citation',2000);});}
