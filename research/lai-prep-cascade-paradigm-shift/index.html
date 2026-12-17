@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bridging the Gap: The PrEP Cascade Paradigm Shift for Long-Acting Injectable HIV Prevention | Nyx Institute for Computational Medicine</title>
+<meta name="description" content="An implementation science review of the interval between an injectable PrEP prescription and the first injection, and how programs can measure initiation and persistence.">
+<link rel="canonical" href="https://nyxdynamics.org/research/lai-prep-cascade-paradigm-shift/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bridging the Gap: The PrEP Cascade Paradigm Shift for Long-Acting Injectable HIV Prevention">
+<meta property="og:description" content="An implementation science review of the interval between an injectable PrEP prescription and the first injection, and how programs can measure initiation and persistence.">
+<meta property="og:url" content="https://nyxdynamics.org/research/lai-prep-cascade-paradigm-shift/">
+<meta property="article:published_time" content="2026-03-09">
+<meta name="twitter:card" content="summary">
+<meta name="citation_title" content="Bridging the Gap: The PrEP Cascade Paradigm Shift for Long-Acting Injectable HIV Prevention">
+<meta name="citation_author" content="Demidont, ACA">
+<meta name="citation_publication_date" content="2026/03/09">
+<meta name="citation_journal_title" content="Viruses">
+<meta name="citation_volume" content="18">
+<meta name="citation_issue" content="3">
+<meta name="citation_firstpage" content="336">
+<meta name="citation_doi" content="10.3390/v18030336">
+<meta name="citation_pmid" content="41902244">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,500;0,700;1,300&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;600;700&display=swap');
+:root {
+  --bg-deep: #080610;
+  --bg-card: #12101f;
+  --bg-card2: #1a1730;
+  --amber: #f59e0b;
+  --amber-dim: #b47208;
+  --red: #ef4444;
+  --red-dim: #b91c1c;
+  --cyan: #06b6d4;
+  --green: #10b981;
+  --indigo: #818cf8;
+  --violet: #a78bfa;
+  --white: #f0f4f8;
+  --silver: #94a3b8;
+  --muted: #475569;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg-deep); }
+body { font-family: 'Outfit', sans-serif; color: var(--white); background: var(--bg-deep); overflow-x: hidden; line-height: 1.6; }
+body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; }
+/* ── NAV ── */
+.site-nav { position: sticky; top: 0; z-index: 100; background: rgba(8,6,16,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0 2rem; }
+.nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--white); }
+.nav-logo-mark { width: 32px; height: 32px; background: #00d4ff; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'Crimson Pro', serif; font-weight: 700; font-size: 1.1rem; color: var(--bg-deep); }
+.nav-logo-text { font-weight: 600; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; }
+.nav-links a { font-size: 0.85rem; color: var(--silver); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: #00d4ff; }
+@media (max-width: 700px) { .nav-links { display: none; } }
+
+/* ── HERO ── */
+.hero { min-height: min(75vh, 44rem); display: flex; flex-direction: column; justify-content: center; padding: 4rem 2rem; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -20%; left: -20%; width: 140%; height: 140%; background: radial-gradient(ellipse at 60% 40%, rgba(6,182,212,0.06) 0%, transparent 50%), radial-gradient(ellipse at 30% 70%, rgba(129,140,248,0.04) 0%, transparent 50%); animation: drift 20s ease-in-out infinite alternate; }
+@keyframes drift { 0% { transform: translate(0,0) rotate(0deg); } 100% { transform: translate(30px,-20px) rotate(1deg); } }
+.hero-content { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+.hero-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cyan); margin-bottom: 1rem; }
+.hero h1 { font-family: 'Crimson Pro', serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 700; line-height: 1.12; margin-bottom: 1.5rem; }
+.hero h1 em { font-style: italic; color: var(--cyan); }
+.hero-sub { font-size: 1.05rem; font-weight: 300; color: var(--silver); line-height: 1.75; max-width: 680px; margin-bottom: 2rem; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-meta a { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--amber-dim); text-decoration: none; padding: 0.4rem 0.9rem; border: 1px solid rgba(180,114,8,0.3); border-radius: 4px; transition: all 0.3s; }
+.hero-meta a:hover { color: var(--amber); border-color: var(--amber); background: rgba(245,158,11,0.06); }
+
+/* ── CONTENT ── */
+.section { max-width: 1000px; margin: 0 auto; padding: 5rem 2rem; }
+.section-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cyan); margin-bottom: 0.5rem; }
+.section h2 { font-family: 'Crimson Pro', serif; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; margin-bottom: 1rem; line-height: 1.2; }
+.section > p { font-weight: 300; color: var(--silver); max-width: 680px; line-height: 1.75; margin-bottom: 1rem; }
+
+.tool-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.tool-stat { background: var(--bg-card2); border-radius: 8px; padding: 1rem; text-align: center; border: 1px solid rgba(255,255,255,0.04); }
+.tool-stat-num { font-family: 'Crimson Pro', serif; font-size: 1.8rem; font-weight: 700; color: var(--cyan); line-height: 1; margin-bottom: 0.35rem; }
+.tool-stat-label { font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
+/* ── DIVIDER ── */
+.divider { max-width: 200px; margin: 0 auto; height: 1px; background: linear-gradient(to right, transparent, rgba(255,255,255,0.08), transparent); }
+
+/* ── FOOTER ── */
+.footer { text-align: center; padding: 4rem 2rem; border-top: 1px solid rgba(255,255,255,0.04); }
+.footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.footer-links a { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--amber-dim); text-decoration: none; transition: color 0.3s; }
+.footer-links a:hover { color: var(--amber); }
+.footer p { font-size: 0.8rem; color: var(--muted); }
+
+.hero h1, .article-citation, .related-link { overflow-wrap: anywhere; }
+.article-citation { max-width: 72ch; margin: 0 0 1.5rem; color: var(--silver); font-size: .92rem; }
+.card-badge { display: inline-block; padding: .2rem .6rem; border-radius: 4px; font-size: .75rem; font-weight: 600; }
+.badge-published { background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.3); color: #6ee7b7; }
+.article-type { margin-bottom: 1.25rem; color: var(--silver); }
+.article-type .card-badge { margin-right: .5rem; }
+.section a { color: var(--cyan); text-underline-offset: .18em; }
+.section h3 { margin-bottom: .5rem; }
+.related-link { font-family: 'Crimson Pro', serif; font-size: 1.3rem; }
+a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .section, .hero { padding: 3rem 1.25rem; }
+  .hero h1 { font-size: 2rem; }
+}
+
+.cascade-steps { margin: 1.5rem 0; padding-left: 1.4rem; max-width: 68ch; }
+.cascade-steps li { padding-left: .4rem; margin: .75rem 0; color: var(--silver); }
+.cascade-steps strong { color: var(--white); }
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark">N</div>
+      <div class="nav-logo-text">Nyx Institute</div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#framework">Framework</a></li>
+      <li><a href="/research/" class="active">Research</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="hero-content">
+    <p class="hero-label">LAI-PrEP Implementation Research Program</p>
+    <h1>Bridging the Gap: The PrEP Cascade Paradigm Shift for Long-Acting Injectable HIV Prevention</h1>
+    <p class="article-type"><span class="card-badge badge-published">Published</span> Implementation science review</p>
+    <p class="article-citation">Demidont ACA. Bridging the Gap: The PrEP Cascade Paradigm Shift for Long-Acting Injectable HIV Prevention. <em>Viruses</em>. <time datetime="2026-03-09">2026 Mar 9</time>;18(3):336.</p>
+    <div class="hero-meta">
+      <a href="https://doi.org/10.3390/v18030336" target="_blank" rel="noopener noreferrer">Journal article (DOI)</a>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/41902244/" target="_blank" rel="noopener noreferrer">PubMed · 41902244</a>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13030743/" target="_blank" rel="noopener noreferrer">PMC full text · PMC13030743</a>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="section-label">Research question</div>
+  <h2>Who reaches the first injection after a prescription?</h2>
+  <p>Prevention trials can measure how well injectable PrEP protects participants who have access to the medication. A program that counts prescriptions still has to find out how many people actually receive it. The review examines that transition as a distinct step in the PrEP cascade.</p>
+  <ol class="cascade-steps">
+    <li><strong>Prescription.</strong> The clinician and patient have decided to start injectable PrEP.</li>
+    <li><strong>First injection.</strong> Receiving the first dose marks initiation. Insurance authorization, laboratory turnaround, medication delivery and scheduling can delay this visit.</li>
+    <li><strong>Persistence.</strong> Among people who started, subsequent injections show who continues with prevention over time.</li>
+  </ol>
+</section>
+
+<div class="divider"></div>
+<section class="section">
+  <div class="section-label">Methods and findings</div>
+  <h2>Trial efficacy and observed initiation answer different questions</h2>
+  <p>The review synthesized findings from the HPTN 083, HPTN 084 and PURPOSE trials alongside implementation studies. It used the trial evidence to describe prevention efficacy and the service-delivery evidence to locate losses between a prescription and the first dose.</p>
+  <div class="tool-stats">
+    <div class="tool-stat"><div class="tool-stat-num">52.9%</div><div class="tool-stat-label">received a first injection in the cited CAN Community Health Network cohort</div></div>
+    <div class="tool-stat"><div class="tool-stat-num">2–8 weeks</div><div class="tool-stat-label">prescription-to-injection interval described in the review</div></div>
+  </div>
+  <p>The initiation percentage uses people prescribed injectable PrEP in that implementation cohort as its denominator. The review describes delays that depend on local workflows and access to care. It proposes tracking how long each step takes.</p>
+</section>
+
+<div class="divider"></div>
+<section class="section">
+  <div class="section-label">Interpretation and limitations</div>
+  <h2>Measuring completion in a program</h2>
+  <p>A program could follow everyone prescribed injectable PrEP during a defined period, record the date of the first injection and report how many initiate within a stated follow-up window. Recording unresolved authorizations, missed visits and ongoing follow-up would help explain the delays. Persistence could then be measured among those who initiated.</p>
+  <p>The 52.9% estimate comes from one implementation setting. The 2–8 weeks describe an interval encountered in practice. Neither establishes a required waiting period or a pooled trial initiation rate. Evaluating the clinical effectiveness of a decision support algorithm was outside this review’s scope.</p>
+  <p><a href="https://doi.org/10.20944/preprints202512.2354.v1" target="_blank" rel="noopener noreferrer">Earlier version of this review on Preprints.org (v1)</a></p>
+</section>
+
+<div class="divider"></div>
+<section class="section">
+  <h2>Related Research</h2>
+  <p>The computational study tested how barrier-specific recommendations changed projected initiation in a simulated population.</p>
+  <p><a href="/research/lai-prep-bridge-period-clinical-decision-tool/" class="related-link">Computational Validation of a Clinical Decision Support Algorithm for LAI-PrEP Bridge Period Navigation at UNAIDS PrEP Target Scale (21.2 Million Individuals)</a></p>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="/research/">← All Research</a>
+    <a href="https://doi.org/10.3390/v18030336" target="_blank" rel="noopener noreferrer">Journal article (DOI)</a>
+    <a href="mailto:acd@nyxcomputationalmedicine.org">Contact</a>
+  </div>
+  <p>&copy; 2026 Nyx Institute for Computational Medicine, a research program of Nyx Dynamics, LLC.</p>
+</footer>
+</body>
+</html>

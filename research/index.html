@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Research | Nyx Institute for Computational Medicine</title>
-  <meta name="description" content="Peer-reviewed computational research in HIV prevention implementation science, algorithmic equity, and neurometabolic signal processing. Nyx Institute for Computational Medicine, the research program of Nyx Dynamics, LLC.">
+  <meta name="description" content="This portfolio brings together peer-reviewed studies, preprints and research manuscripts on HIV prevention, incidence estimation, antimicrobial resistance, algorithmic equity, neuroscience and research methods.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -58,16 +58,18 @@
     /* PROJECT CARDS */
     .projects-grid { display: flex; flex-direction: column; gap: 28px; }
 
-    .project-card { background: rgba(17,24,39,0.6); border: 1px solid var(--gray); border-radius: 14px; padding: 36px; transition: border-color 0.3s, box-shadow 0.3s; position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; }
+    .project-card { scroll-margin-top: 6rem; background: rgba(17,24,39,0.6); border: 1px solid var(--gray); border-radius: 14px; padding: 36px; transition: border-color 0.3s, box-shadow 0.3s; position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; }
     .project-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 4px 0 0 4px; }
     .project-card.published::before  { background: var(--cyan); }
+    .project-card.preprint::before  { background: #6ee7b7; }
     .project-card.inpress::before    { background: #818cf8; }
     .project-card.review::before     { background: #f59e0b; }
     .project-card.inprep::before     { background: #6b7280; }
     .project-card:hover { border-color: rgba(0,212,255,0.35); box-shadow: 0 0 40px rgba(0,212,255,0.07); }
     @media (max-width: 680px) { .project-card { grid-template-columns: 1fr; } }
 
-    .project-main {}
+    .project-main { min-width: 0; overflow-wrap: anywhere; }
+    .project-title + .project-journal { margin-bottom: 10px; }
     .project-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
 
     .badge { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; }
@@ -89,7 +91,7 @@
     .link-secondary { background: transparent; color: var(--muted); border: 1px solid var(--gray); }
     .link-secondary:hover { color: var(--silver); border-color: var(--silver); }
 
-    .project-aside { display: flex; flex-direction: column; gap: 12px; min-width: 160px; }
+    .project-aside { contain: inline-size; display: flex; flex-direction: column; gap: 12px; min-width: 160px; }
     .aside-stat { background: rgba(0,212,255,0.04); border: 1px solid rgba(0,212,255,0.1); border-radius: 10px; padding: 14px 16px; text-align: center; }
     .aside-num { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--cyan); font-weight: 700; line-height: 1; margin-bottom: 4px; }
     .aside-label { font-size: 11px; color: var(--muted); line-height: 1.4; }
@@ -133,24 +135,41 @@
     <div class="hero-content">
       <p class="hero-tag">Nyx Institute for Computational Medicine</p>
       <h1 class="font-serif">Computational Research<br>at the Intersection of<br>Medicine &amp; Algorithms</h1>
-      <p class="hero-lead">Peer-reviewed work spanning HIV prevention implementation science, algorithmic equity, mathematical modeling of infection dynamics, and neurometabolic signal processing. All code open-source. All data archived.</p>
+      <p class="hero-lead">This portfolio brings together peer-reviewed studies, preprints and research manuscripts on HIV prevention, incidence estimation, antimicrobial resistance, algorithmic equity, neuroscience and research methods.</p>
       <div class="hero-stats">
         <div>
-          <div class="hero-stat-num">9</div>
-          <div class="hero-stat-label">Active Research Programs</div>
+          <div class="hero-stat-num">12</div>
+          <div class="hero-stat-label">Research Projects</div>
         </div>
         <div>
           <div class="hero-stat-num">3</div>
-          <div class="hero-stat-label">Peer-Reviewed Publications</div>
+          <div class="hero-stat-label">Peer-Reviewed Articles</div>
         </div>
         <div>
           <div class="hero-stat-num">7</div>
-          <div class="hero-stat-label">Posted Preprints</div>
+          <div class="hero-stat-label">Projects at Preprint Stage</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">2</div>
+          <div class="hero-stat-label">Research Manuscripts</div>
         </div>
       </div>
 
-      <!-- 1. Algorithmic Discrimination -->
-      <div class="project-card published">
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="bg-alt">
+  <div class="container">
+    <p class="section-label">Active Research</p>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">Explore project summaries and follow links to available papers, preprints, code and supporting materials.</p>
+
+    <div class="projects-grid">
+
+      <!-- Algorithmic Discrimination -->
+      <div class="project-card published" id="algorithmic-discrimination">
         <div class="project-main">
           <div class="project-meta">
             <span class="badge badge-published">Published</span>
@@ -189,53 +208,71 @@
         </div>
       </div>
 
-      <!-- 2. LAI-PrEP Bridge Period -->
-      <div class="project-card published">
+      <div class="project-card published" id="lai-prep-cascade">
         <div class="project-main">
           <div class="project-meta">
             <span class="badge badge-published">Published</span>
-            <span class="project-journal">Viruses 2026 &mdash; Two Companion Papers</span>
+            <span class="project-journal">LAI-PrEP Implementation Research Program</span>
           </div>
-          <h3 class="project-title">LAI-PrEP Bridge Period: Clinical Decision Support Tool</h3>
-          <p class="project-desc">Long-acting injectable PrEP demonstrates &gt;96% HIV prevention efficacy, yet 47.1% of prescribed patients never receive their first injection. This project defines the 2&ndash;8 week &ldquo;bridge period&rdquo; as the critical implementation bottleneck, proposes a reconceptualized PrEP cascade, synthesizes a 21-intervention evidence library across 7 population categories, and delivers a computationally validated clinical decision support tool &mdash; validated across 21.2 million synthetic patients at UNAIDS global PrEP target scale with &plusmn;0.018 pp precision.</p>
+          <h3 class="project-title">Bridging the Gap: The PrEP Cascade Paradigm Shift for Long-Acting Injectable HIV Prevention</h3>
+          <p class="project-journal">Demidont ACA. <em>Viruses</em>. <time datetime="2026-03-09">2026 Mar 9</time>;18(3):336.</p>
+          <p class="project-desc">A prescription for injectable PrEP does not guarantee a first injection. This review brings together trial and implementation evidence to show where people lose access between those steps. It proposes measuring that interval separately so programs can identify delays and target support.</p>
           <div class="project-tags">
-            <span class="project-tag">HIV Prevention</span>
             <span class="project-tag">Implementation Science</span>
-            <span class="project-tag">Clinical Decision Support</span>
-            <span class="project-tag">Monte Carlo Validation</span>
+            <span class="project-tag">PrEP Cascade</span>
+            <span class="project-tag">HIV Prevention</span>
             <span class="project-tag">Health Equity</span>
-            <span class="project-tag">LAI-PrEP</span>
           </div>
           <div class="project-links">
-            <a href="/research/lai-prep-bridge-period-clinical-decision-tool/" class="link-primary">Project Page</a>
-            <a href="https://doi.org/10.3390/v18020237" target="_blank" rel="noopener" class="link-secondary">Paper I (DOI)</a>
-            <a href="https://doi.org/10.20944/preprints202512.2354.v1" target="_blank" rel="noopener" class="link-secondary">Paper II (Preprint)</a>
-            <a href="https://doi.org/10.3390/v18030336" target="_blank" rel="noopener" class="link-secondary">Paper II (DOI)</a>
-            <a href="https://github.com/Nyx-Dynamics/lai-prep-bridge-tool-pub" target="_blank" rel="noopener" class="link-secondary">GitHub</a>
+            <a href="/research/lai-prep-cascade-paradigm-shift/" class="link-primary" aria-label="Project Page — Bridging the Gap: The PrEP Cascade Paradigm Shift for Long-Acting Injectable HIV Prevention">Project Page</a>
+            <a href="https://doi.org/10.3390/v18030336" target="_blank" rel="noopener noreferrer" class="link-secondary">Journal article (DOI)</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41902244/" target="_blank" rel="noopener noreferrer" class="link-secondary">PubMed · 41902244</a>
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13030743/" target="_blank" rel="noopener noreferrer" class="link-secondary">PMC full text · PMC13030743</a>
+            <a href="https://doi.org/10.20944/preprints202512.2354.v1" target="_blank" rel="noopener noreferrer" class="link-secondary">Earlier review preprint (v1)</a>
           </div>
         </div>
         <div class="project-aside">
           <div class="aside-stat">
-            <div class="aside-num">21.2M</div>
-            <div class="aside-label">patients validated</div>
-          </div>
-          <div class="aside-stat">
-            <div class="aside-num">47.1%</div>
-            <div class="aside-label">bridge period attrition</div>
-          </div>
-          <div class="aside-stat">
-            <div class="aside-num">100K</div>
-            <div class="aside-label">infections preventable annually</div>
-          </div>
-          <div class="aside-stat">
-            <div class="aside-num">136</div>
-            <div class="aside-label">Zenodo downloads</div>
+            <div class="aside-num">52.9%</div>
+            <div class="aside-label">received a first injection in the cited implementation cohort</div>
           </div>
         </div>
       </div>
 
-      <!-- 3. doxy-PEP Bystander Resistance -->
-      <div class="project-card review">
+      <div class="project-card published" id="lai-prep-computational-validation">
+        <div class="project-main">
+          <div class="project-meta">
+            <span class="badge badge-published">Published</span>
+            <span class="project-journal">LAI-PrEP Implementation Research Program</span>
+          </div>
+          <h3 class="project-title">Computational Validation of a Clinical Decision Support Algorithm for LAI-PrEP Bridge Period Navigation at UNAIDS PrEP Target Scale (21.2 Million Individuals)</h3>
+          <p class="project-journal">Demidont AC. <em>Viruses</em>. <time datetime="2026-02-13">2026 Feb 13</time>;18(2):237.</p>
+          <p class="project-desc">This study tested a decision support algorithm that identifies barriers to the first injection and recommends interventions. In a simulation of 21.2 million individuals, modeled bridge-period completion rose from 23.96% at baseline to 43.50% with the recommended interventions.</p>
+          <div class="project-tags">
+            <span class="project-tag">Computational Medicine</span>
+            <span class="project-tag">Clinical Decision Support</span>
+            <span class="project-tag">Simulation</span>
+            <span class="project-tag">HIV Prevention</span>
+          </div>
+          <div class="project-links">
+            <a href="/research/lai-prep-bridge-period-clinical-decision-tool/" class="link-primary" aria-label="Project Page — Computational Validation of a Clinical Decision Support Algorithm for LAI-PrEP Bridge Period Navigation at UNAIDS PrEP Target Scale (21.2 Million Individuals)">Project Page</a>
+            <a href="https://doi.org/10.3390/v18020237" target="_blank" rel="noopener noreferrer" class="link-secondary">Journal article (DOI)</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41754580/" target="_blank" rel="noopener noreferrer" class="link-secondary">PubMed · 41754580</a>
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12945109/" target="_blank" rel="noopener noreferrer" class="link-secondary">PMC full text · PMC12945109</a>
+            <a href="https://github.com/Nyx-Dynamics/lai-prep-bridge-tool-pub" target="_blank" rel="noopener noreferrer" class="link-secondary">Software repository</a>
+            <a href="https://doi.org/10.5281/zenodo.17873201" target="_blank" rel="noopener noreferrer" class="link-secondary">Zenodo software archive</a>
+          </div>
+        </div>
+        <div class="project-aside">
+          <div class="aside-stat">
+            <div class="aside-num">19.54</div>
+            <div class="aside-label">percentage-point gain in modeled completion</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- doxy-PEP Bystander Resistance -->
+      <div class="project-card preprint" id="doxy-pep-surveillance">
         <div class="project-main">
           <div class="project-meta">
             <span class="badge badge-preprint">Preprint</span>
@@ -272,8 +309,8 @@
         </div>
       </div>
 
-      <!-- 4. Reproducibility Policy Audit -->
-      <div class="project-card review">
+      <!-- Reproducibility Policy Audit -->
+      <div class="project-card preprint" id="reproducibility-policy-audit">
         <div class="project-main">
           <div class="project-meta">
             <span class="badge badge-preprint">Preprint</span>
@@ -310,8 +347,8 @@
           </div>
 </div>
       </div>
-      <!-- 5. Encephalitis Lethargica Temporal Epidemiology -->
-      <div class="project-card review">
+      <!-- Encephalitis Lethargica Temporal Epidemiology -->
+      <div class="project-card preprint" id="encephalitis-lethargica">
         <div class="project-main">
           <div class="project-meta">
             <span class="badge badge-preprint">Preprint</span>
@@ -346,21 +383,9 @@
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- PROJECTS -->
-<section class="bg-alt">
-  <div class="container">
-    <p class="section-label">Active Research</p>
-    <h2 class="section-title">Projects</h2>
-    <p class="section-sub">Each project includes a dedicated page with slide deck, mind map, and infographic.</p>
-
-    <div class="projects-grid">
-
-      <!-- 6. Prevention Theorem -->
-      <div class="project-card inprep">
+      <!-- Prevention Theorem -->
+      <div class="project-card preprint" id="prevention-theorem">
         <div class="project-main">
           <div class="project-meta">
             <span class="badge badge-preprint">Preprint</span>
@@ -394,12 +419,12 @@
         </div>
       </div>
 
-<!-- 7. Noise Decorrelation -->
-      <div class="project-card inprep">
+      <!-- Noise Decorrelation -->
+      <div class="project-card preprint" id="noise-decorrelation">
         <div class="project-main">
           <div class="project-meta">
-            <span class="badge badge-preprint">bioRxiv</span>
-            <span class="project-journal">Preparing resubmission</span>
+            <span class="badge badge-preprint">Preprint</span>
+            <span class="project-journal">bioRxiv</span>
           </div>
           <h3 class="project-title">Noise Correlation Length Distinguishes Neurometabolic Protection from Vulnerability Across HIV Infection Phases</h3>
           <p class="project-desc">A signal processing framework demonstrating that noise correlation length &mdash; a measure of spatial autocorrelation in metabolic fluctuation patterns &mdash; reliably distinguishes neuroprotective from neurovulnerable states across phases of HIV infection. Provides a computationally tractable biomarker framework for neurometabolic monitoring in people living with HIV, with implications for early detection of HIV-associated neurocognitive disorders. The current version incorporates the first publicly available open-source consolidated dataset of phase-specific HIV neuro-metabolic MRS data &mdash; 49 observations across 7 independent human cohorts spanning four decades of published literature (1985&ndash;2021) &mdash; released as an independent scientific contribution to the HAND neuroimaging field.</p>
@@ -432,8 +457,8 @@
         </div>
       </div>
 
-      <!-- 8. PWID / Structural Barriers -->
-      <div class="project-card inprep">
+      <!-- PWID / Structural Barriers -->
+      <div class="project-card preprint" id="pwid">
         <div class="project-main">
           <div class="project-meta">
             <span class="badge badge-preprint">Preprint</span>
@@ -471,15 +496,15 @@
 </div>
       </div>
 
-      <!-- 9. Quantum Biology / Fibonacci Microtubules -->
-      <div class="project-card review">
+      <!-- Quantum Biology / Fibonacci Microtubules -->
+      <div class="project-card preprint" id="quantum-coherence">
         <div class="project-main">
           <div class="project-meta">
             <span class="badge badge-preprint">Preprint</span>
             <span class="badge badge-preprint">bioRxiv</span>
           </div>
           <h3 class="project-title">Quantum Coherence Preservation in Fibonacci-Structured Microtubules During HIV-Induced Neuroinflammation</h3>
-          <p class="project-desc">HIV-associated neurocognitive disorder (HAND) presents a cognitive paradox: patients maintain cognitive function during acute infection despite severe neuroinflammatory cytokine responses. Computational modeling demonstrates that quantum coherence is preserved substantially longer within microtubules arranged in Fibonacci geometries compared to regular structures, with strong correlations to neuroimaging biomarkers (r = 0.74&ndash;0.82, p &lt; 0.001). The framework proposes a geometric-quantum mechanism for the HAND cognitive paradox. Full journal submission is held pending completion of an extension addressing the standard physics objection to quantum-biological coherence at physiological temperatures.</p>
+          <p class="project-desc">HIV-associated neurocognitive disorder (HAND) presents a cognitive paradox: patients maintain cognitive function during acute infection despite severe neuroinflammatory cytokine responses. Computational modeling demonstrates that quantum coherence is preserved substantially longer within microtubules arranged in Fibonacci geometries compared to regular structures, with strong correlations to neuroimaging biomarkers (r = 0.74&ndash;0.82, p &lt; 0.001). The framework proposes a geometric-quantum mechanism for the HAND cognitive paradox.</p>
           <div class="project-tags">
             <span class="project-tag">Quantum Biology</span>
             <span class="project-tag">HAND</span>
@@ -504,6 +529,59 @@
         </div>
       </div>
 
+      <div class="project-card inprep" id="calibration-deployment-mismatch">
+        <div class="project-main">
+          <div class="project-meta">
+            <span class="badge badge-inprep">Research manuscript</span>
+            <span class="project-journal">Demidont AC · 2026</span>
+          </div>
+          <h3 class="project-title">Calibration-to-Deployment Mismatch in HIV Prevention Trials: How Structural Censoring Biases Counterfactual Incidence Estimates</h3>
+          <p class="project-desc">This study examines how differences between the populations used to calibrate HIV incidence estimators and those screened for prevention trials can affect counterfactual incidence estimates. It investigates how structural barriers and testing history influence who remains observable.</p>
+          <div class="project-tags">
+            <span class="project-tag">HIV Incidence</span>
+            <span class="project-tag">Recency Assays</span>
+            <span class="project-tag">Trial Design</span>
+            <span class="project-tag">Structural Censoring</span>
+          </div>
+          <div class="project-links">
+            <a href="/research/calibration-deployment-mismatch/" class="link-primary" aria-label="Project Page — Calibration-to-Deployment Mismatch in HIV Prevention Trials: How Structural Censoring Biases Counterfactual Incidence Estimates">Project Page</a>
+            <a href="https://github.com/Nyx-Dynamics" target="_blank" rel="noopener noreferrer" class="link-secondary">Nyx Dynamics on GitHub</a>
+          </div>
+        </div>
+        <div class="project-aside">
+          <div class="aside-stat">
+            <div class="aside-num">34</div>
+            <div class="aside-label">U.S. metropolitan areas in the model</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card inprep" id="eligibility-dynamics">
+        <div class="project-main">
+          <div class="project-meta">
+            <span class="badge badge-inprep">Research manuscript</span>
+            <span class="project-journal">V5 manuscript by A.C. Demidont and Andrew G. Letizia · 2026</span>
+          </div>
+          <h3 class="project-title">Temporary Loss of Eligibility and Bias in Cross-Sectional HIV Incidence Estimation</h3>
+          <p class="project-desc">When does temporary loss of eligibility bias HIV incidence estimates? The study identifies conditions under which movement out of and back into eligibility cancels out. These include equilibrium movement, a stationary observable susceptible population, acquisition risk balanced with respect to future observability, infection-independent movement and no permanent loss. Outside those conditions, estimates can shift in either direction.</p>
+          <div class="project-tags">
+            <span class="project-tag">HIV Incidence</span>
+            <span class="project-tag">Recency Assays</span>
+            <span class="project-tag">Mathematical Epidemiology</span>
+            <span class="project-tag">Selection Bias</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Nyx-Dynamics/nyx-eligibility-dynamics" target="_blank" rel="noopener noreferrer" class="link-primary" aria-label="Code and manuscript for V5 by A.C. Demidont and Andrew G. Letizia">Code and manuscript</a>
+            <a href="https://doi.org/10.20944/preprints202610.0578.v1" target="_blank" rel="noopener noreferrer" class="link-secondary">Original preprint (v1) by A.C. Demidont</a>
+          </div>
+        </div>
+        <div class="project-aside">
+          <div class="aside-stat">
+            <div class="aside-num">V5</div>
+            <div class="aside-label">Manuscript version</div>
+          </div>
+        </div>
+      </div>
 
     </div>
   </div>
@@ -514,11 +592,11 @@
   <div class="container">
     <p class="section-label">Open Science</p>
     <h2 class="section-title">Principles &amp; Access</h2>
-    <p class="section-sub">All research code is open-source. All datasets are publicly archived. All tools are free for healthcare providers and researchers.</p>
+    <p class="section-sub">Project links identify available code, archived data and accompanying license terms.</p>
     <div class="open-science">
       <div class="os-card">
         <h4>Code &mdash; GitHub</h4>
-        <p>All computational tools and analysis code available at <a href="https://github.com/Nyx-Dynamics" target="_blank" rel="noopener">github.com/Nyx-Dynamics</a>. GPG-signed commits. Pharma-Restricted Open Healthcare License.</p>
+        <p>Explore research repositories at <a href="https://github.com/Nyx-Dynamics" target="_blank" rel="noopener">github.com/Nyx-Dynamics</a>. Each repository describes its own access and licensing terms.</p>
       </div>
       <div class="os-card">
         <h4>Data &mdash; Zenodo</h4>
